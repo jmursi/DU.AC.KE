@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daystar University — Excellence · Transformation · Servant-Leadership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0a1c3d; --navy-900:#0f2a55; --navy-800:#163a6e;
+    --sky-500:#2aa8e0; --sky-300:#7cd0f0;
+    --amber-500:#f2a93b;
+    --ink:#152238; --slate-600:#4d5b73;
+    --paper:#f6f8fb; --white:#ffffff; --line:#e3e9f1;
+    --radius-lg:18px; --radius-md:12px;
+    --shadow-soft:0 10px 30px -12px rgba(10,28,61,0.18);
+    --shadow-tight:0 4px 14px -6px rgba(10,28,61,0.25);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;margin:0;line-height:1.15;letter-spacing:-0.01em;}
+  p{margin:0;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 40px;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  /* ============ TOP TICKER (Action Point: live news ticker) ============ */
+  .ticker-bar{
+    position:fixed;top:0;left:0;right:0;z-index:210;
+    background:var(--navy-950);border-bottom:1px solid rgba(255,255,255,.08);
+    display:flex;align-items:center;height:36px;overflow:hidden;
+    transition:height .25s ease,opacity .25s ease;
+  }
+  .ticker-bar.hide{height:0;opacity:0;border-bottom:none;}
+  .ticker-label{
+    background:var(--amber-500);color:var(--navy-950);font-weight:800;font-size:11px;
+    letter-spacing:.06em;padding:0 16px;height:100%;display:flex;align-items:center;flex-shrink:0;z-index:2;
+  }
+  .ticker-track{display:flex;white-space:nowrap;animation:ticker-scroll 32s linear infinite;}
+  .ticker-track span{color:#cfe0f5;font-size:12.5px;padding:0 34px;display:flex;align-items:center;gap:8px;}
+  .ticker-track span::before{content:"●";color:var(--sky-300);font-size:6px;}
+  @keyframes ticker-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ============ OVERLAY SITE HEADER ============ */
+  .site-header{
+    position:fixed;top:36px;left:0;right:0;z-index:200;
+    padding:20px 0; transition:background .3s ease, padding .3s ease, box-shadow .3s ease, top .25s ease;
+  }
+  .site-header.ticker-hidden{top:0;}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .site-header.scrolled{background:rgba(10,28,61,0.96);padding:12px 0;box-shadow:0 6px 20px -8px rgba(0,0,0,.3);backdrop-filter:blur(6px);}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(145deg,var(--sky-500),var(--navy-900));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora';font-weight:800;font-size:16px;flex-shrink:0;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15;}
+  .brand-text .name{font-family:'Sora';font-weight:800;font-size:16.5px;color:#fff;letter-spacing:.03em;}
+  .brand-text .tag{font-size:9.5px;color:var(--sky-300);font-weight:600;letter-spacing:.07em;text-transform:uppercase;}
+
+  .nav-links{display:flex;align-items:center;gap:26px;}
+  .nav-item{position:relative;}
+  .nav-item > a{font-size:14px;font-weight:700;color:#fff;display:flex;align-items:center;gap:5px;padding:8px 0;}
+  .nav-item .chev{font-size:10px;opacity:.75;transition:transform .2s;}
+  .nav-item:hover .chev{transform:rotate(180deg);}
+  .nav-item.active > a{color:var(--sky-300);}
+  .dropdown{position:absolute;top:100%;left:0;margin-top:14px;background:#fff;border-radius:12px;padding:10px;min-width:210px;box-shadow:var(--shadow-soft);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s ease, transform .18s ease;}
+  .nav-item:hover .dropdown{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .dropdown a{display:block;padding:9px 12px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--navy-900);}
+  .dropdown a:hover{background:var(--paper);color:var(--sky-500);}
+
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .icon-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;border:1px solid rgba(255,255,255,.18);transition:background .2s;position:relative;}
+  .icon-btn:hover{background:rgba(255,255,255,.22);}
+  .icon-btn .ai-dot{position:absolute;bottom:-2px;right:-2px;background:var(--amber-500);color:var(--navy-950);font-size:7px;font-weight:800;border-radius:5px;padding:1px 3px;line-height:1;}
+  .pill-cta{background:var(--amber-500);color:var(--navy-950);padding:12px 24px;border-radius:999px;font-weight:700;font-size:13.5px;box-shadow:0 8px 18px -6px rgba(242,169,59,.55);white-space:nowrap;}
+  .pill-cta:hover{background:#e59a26;}
+  .burger{display:none;padding:6px;}
+  .burger span{display:block;width:24px;height:2.5px;background:#fff;margin:5px 0;border-radius:2px;}
+
+  /* AI-search panel */
+  .ai-search-panel{
+    position:fixed;top:100px;left:50%;transform:translate(-50%,-14px);width:min(560px,90vw);
+    background:#fff;border-radius:16px;box-shadow:var(--shadow-soft);padding:10px;z-index:300;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  }
+  .ai-search-panel.open{opacity:1;pointer-events:auto;transform:translate(-50%,0);}
+  .ai-search-panel input{width:100%;border:none;outline:none;font-size:15px;padding:14px 16px;font-family:inherit;}
+  .ai-search-panel .hint{font-size:11.5px;color:var(--slate-600);padding:4px 16px 10px;display:flex;align-items:center;gap:6px;}
+
+  /* ============ FULL-BLEED HERO ============ */
+  .hero-full{
+    position:relative;min-height:840px;display:flex;align-items:center;
+    background:linear-gradient(180deg, rgba(10,20,45,.55) 0%, rgba(9,22,48,.65) 45%, rgba(8,20,44,.92) 100%),
+      url('https://images.unsplash.com/photo-1519452575417-564c1401ecc0?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+    overflow:hidden;
+  }
+  .rotated-side{position:absolute;left:22px;bottom:60px;writing-mode:vertical-rl;transform:rotate(180deg);color:rgba(255,255,255,.55);font-family:'Sora';font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+  .rotated-side::before{content:"";display:block;width:1px;height:60px;background:rgba(255,255,255,.35);}
+  .hero-full-inner{max-width:900px;margin:0 auto;text-align:center;padding:200px 40px 70px;position:relative;z-index:2;}
+  .hero-tagline{color:var(--sky-300);font-weight:700;font-size:15px;letter-spacing:.04em;margin-bottom:22px;display:block;}
+  .hero-giant{color:#fff;font-weight:800;font-size:74px;line-height:1.02;letter-spacing:-.02em;margin-bottom:26px;}
+  .hero-giant .accent{color:var(--sky-300);}
+  .hero-full p.sub{color:#dbe6f5;font-size:16.5px;line-height:1.7;max-width:640px;margin:0 auto 36px;}
+  .hero-full-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+  .btn-primary{background:var(--amber-500);color:var(--navy-950);padding:16px 30px;border-radius:10px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 24px -8px rgba(242,169,59,.55);transition:transform .15s;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{color:#fff;padding:16px 26px;border-radius:10px;font-weight:600;font-size:14.5px;border:1.5px solid rgba(255,255,255,.4);display:inline-flex;align-items:center;gap:8px;}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+  .btn-play{color:#fff;padding:16px 26px 16px 18px;border-radius:10px;font-weight:600;font-size:14.5px;border:1.5px solid rgba(255,255,255,.4);display:inline-flex;align-items:center;gap:10px;}
+  .btn-play .circle{width:26px;height:26px;border-radius:50%;background:var(--sky-500);display:flex;align-items:center;justify-content:center;font-size:11px;}
+  .btn-play:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+  .hero-stats-row{display:flex;justify-content:center;gap:0;border-top:1px solid rgba(255,255,255,.18);padding-top:30px;margin-top:24px;max-width:760px;margin-left:auto;margin-right:auto;}
+  .hero-stats-row div{flex:1;display:flex;flex-direction:column;align-items:center;border-right:1px solid rgba(255,255,255,.16);}
+  .hero-stats-row div:last-child{border-right:none;}
+  .hero-stats-row .num{font-family:'Sora';font-weight:800;font-size:26px;color:#fff;}
+  .hero-stats-row .lbl{font-size:11.5px;color:#a9bcda;margin-top:4px;text-align:center;}
+
+  /* ============ QUICK ACCESS STRIP (Action Point: Parents / Security / Alumni sections) ============ */
+  .quick-access{background:var(--white);border-bottom:1px solid var(--line);position:relative;z-index:5;}
+  .quick-access .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0;}
+  .qa-item{display:flex;align-items:center;gap:12px;padding:22px 18px;border-right:1px solid var(--line);}
+  .qa-item:last-child{border-right:none;}
+  .qa-item .ico{width:38px;height:38px;border-radius:10px;background:var(--paper);color:var(--sky-500);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .qa-item .t{font-size:13px;font-weight:700;color:var(--navy-950);}
+  .qa-item .s{font-size:11px;color:var(--slate-600);}
+
+  /* ============ SECTION HEADERS ============ */
+  .section{padding:88px 0;}
+  .section.tight{padding:60px 0;}
+  .sec-head{max-width:640px;margin-bottom:48px;}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .sec-eyebrow{color:var(--sky-500);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;display:block;}
+  .sec-head h2{font-size:32px;color:var(--navy-950);margin-bottom:14px;}
+  .sec-head p{color:var(--slate-600);font-size:15.5px;line-height:1.65;}
+
+  /* ============ TIMELINE (Action Point: founding history) ============ */
+  .timeline{background:var(--white);}
+  .timeline-track{display:flex;gap:0;overflow-x:auto;padding-bottom:8px;}
+  .tl-item{flex:1;min-width:220px;padding:0 26px 0 0;position:relative;}
+  .tl-item::before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;background:var(--line);}
+  .tl-item:first-child::before{left:9px;}
+  .tl-item .dot{width:20px;height:20px;border-radius:50%;background:var(--navy-950);border:4px solid var(--sky-300);position:relative;z-index:1;margin-bottom:20px;}
+  .tl-item .yr{font-family:'Sora';font-weight:800;color:var(--navy-950);font-size:19px;margin-bottom:6px;}
+  .tl-item p{font-size:13px;color:var(--slate-600);line-height:1.55;max-width:200px;}
+
+  /* ============ SCHOOLS ============ */
+  .schools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .school-card{background:var(--white);border-radius:var(--radius-lg);padding:28px 24px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s;}
+  .school-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft);border-color:transparent;}
+  .school-card .ico{width:48px;height:48px;border-radius:12px;background:var(--navy-900);color:var(--sky-300);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;}
+  .school-card h3{font-size:16.5px;color:var(--navy-950);margin-bottom:8px;}
+  .school-card p{font-size:13.5px;color:var(--slate-600);line-height:1.55;margin-bottom:14px;}
+  .school-card .link{font-size:13px;font-weight:700;color:var(--sky-500);display:inline-flex;align-items:center;gap:6px;}
+
+  /* ============ ADMISSION STATS (Action Point: public stats) ============ */
+  .stats-strip{background:var(--navy-900);}
+  .stats-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:56px 40px;}
+  .stat-block{text-align:center;border-right:1px solid rgba(255,255,255,.12);padding:0 14px;}
+  .stat-block:last-child{border-right:none;}
+  .stat-block .n{font-family:'Sora';font-weight:800;color:#fff;font-size:34px;}
+  .stat-block .l{font-size:12.5px;color:#a9bcda;margin-top:6px;}
+
+  /* ============ AI @ DAYSTAR / RESEARCH BAND (Action Point: dedicated AI portal) ============ */
+  .research-band{background:var(--navy-950);position:relative;overflow:hidden;}
+  .research-band::after{content:"";position:absolute;left:-100px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,169,59,.14),transparent 70%);}
+  .research-band .wrap{padding:84px 40px;position:relative;}
+  .research-top{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-bottom:48px;}
+  .research-band .sec-eyebrow{color:var(--amber-500);}
+  .research-band h2{color:#fff;font-size:30px;margin-bottom:16px;}
+  .research-band p{color:#b9c8e2;font-size:15px;line-height:1.7;margin-bottom:26px;}
+  .research-tags{display:flex;gap:10px;flex-wrap:wrap;}
+  .research-tags span{background:rgba(255,255,255,.08);color:#dfe8f7;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.15);}
+  .research-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .research-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;}
+  .research-item .num{font-family:'Sora';font-weight:800;color:var(--sky-300);font-size:22px;margin-bottom:6px;}
+  .research-item h4{color:#fff;font-size:14.5px;margin-bottom:6px;}
+  .research-item p{color:#a9bcda;font-size:12.5px;line-height:1.5;margin-bottom:0;}
+  .skills-ticker{border-top:1px solid rgba(255,255,255,.12);padding-top:28px;overflow:hidden;}
+  .skills-ticker .lbl{color:#7c8fb3;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:14px;display:block;}
+  .skills-track{display:flex;gap:14px;white-space:nowrap;animation:ticker-scroll 26s linear infinite;width:max-content;}
+  .skills-track span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dfe8f7;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:999px;}
+
+  /* ============ ALUMNI (Action Point: eminent alumni) ============ */
+  .alumni-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .alum-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;transition:transform .2s,box-shadow .2s;}
+  .alum-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft);}
+  .alum-photo{height:180px;background:linear-gradient(135deg,var(--navy-800),var(--sky-500));}
+  .alum-body{padding:18px 20px 22px;}
+  .alum-body .n{font-family:'Sora';font-weight:700;font-size:15px;color:var(--navy-950);}
+  .alum-body .r{font-size:12.5px;color:var(--sky-500);font-weight:600;margin:4px 0 10px;}
+  .alum-body .q{font-size:12.5px;color:var(--slate-600);line-height:1.55;}
+
+  /* ============ INNOVATION & AWARDS (Action Point) ============ */
+  .awards-strip{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .awards-strip .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;padding:36px 40px;}
+  .award-item{display:flex;align-items:center;gap:12px;}
+  .award-item .ico{width:44px;height:44px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:19px;}
+  .award-item .t{font-size:13px;font-weight:700;color:var(--navy-950);}
+  .award-item .s{font-size:11.5px;color:var(--slate-600);}
+
+  /* ============ CAMPUS GALLERY (Action Point: image gallery + aerial/virtual tour) ============ */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;}
+  .g-item{border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--navy-800),var(--sky-500));}
+  .g-item.big{grid-column:span 2;grid-row:span 2;}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+  .g-item:hover img{transform:scale(1.06);}
+  .g-tag{position:absolute;bottom:12px;left:12px;background:rgba(10,28,61,.75);color:#fff;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px);}
+
+  /* ============ PARTNERS (Action Point: partnerships by department) ============ */
+  .partners-strip{background:var(--paper);}
+  .partners-strip .wrap{padding:40px;}
+  .partners-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:28px;}
+  .partner-chip{
+    display:flex;align-items:center;gap:8px;font-family:'Sora';font-weight:700;color:var(--slate-600);
+    font-size:14px;opacity:.75;transition:opacity .2s;
+  }
+  .partner-chip:hover{opacity:1;color:var(--navy-900);}
+
+  /* ============ NEWS ============ */
+  .news-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:24px;}
+  .news-card{border-radius:var(--radius-lg);overflow:hidden;background:var(--white);border:1px solid var(--line);}
+  .news-thumb{height:190px;background:linear-gradient(135deg,var(--navy-800),var(--sky-500));position:relative;}
+  .news-card.feature .news-thumb{height:260px;}
+  .news-tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--navy-950);font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.03em;}
+  .news-body{padding:20px 22px 24px;}
+  .news-date{font-size:12px;color:var(--sky-500);font-weight:700;margin-bottom:8px;display:block;}
+  .news-card h3{font-size:16.5px;color:var(--navy-950);margin-bottom:0;line-height:1.35;}
+  .news-card.feature h3{font-size:20px;}
+
+  /* ============ CTA BAND ============ */
+  .cta-band{background:linear-gradient(120deg,var(--sky-500),var(--navy-800));border-radius:26px;padding:56px 56px;display:flex;align-items:center;justify-content:space-between;gap:32px;max-width:1240px;margin:0 auto 90px;}
+  .cta-band h2{color:#fff;font-size:27px;margin-bottom:10px;max-width:460px;}
+  .cta-band p{color:#eaf4fb;font-size:14.5px;max-width:420px;}
+  .cta-band .btn-primary{flex-shrink:0;}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--navy-950);color:#a9bcda;padding-top:70px;}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1);}
+  .foot-brand p{font-size:13.5px;line-height:1.7;margin:16px 0 20px;max-width:260px;color:#8fa2c2;}
+  .foot-social{display:flex;gap:9px;flex-wrap:wrap;}
+  .foot-social a{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;}
+  .foot-col h4{color:#fff;font-size:13.5px;margin-bottom:18px;letter-spacing:.03em;}
+  .foot-col ul li{margin-bottom:11px;}
+  .foot-col ul li a{font-size:13.5px;color:#9fb1cf;transition:color .15s;}
+  .foot-col ul li a:hover{color:var(--sky-300);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12.5px;color:#7488ab;flex-wrap:wrap;gap:12px;}
+  .foot-bottom .az{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .foot-bottom a{color:#9fb1cf;}
+
+  /* ============ SCROLL TO TOP ============ */
+  #scroll-top{position:fixed;right:26px;bottom:100px;z-index:198;width:48px;height:48px;border-radius:12px;background:var(--amber-500);color:var(--navy-950);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:var(--shadow-tight);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;}
+  #scroll-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+  #scroll-top:hover{background:#e59a26;}
+
+  /* ============ CHATBOT WIDGET (Action Point: AI virtual assistant) ============ */
+  #du-chat-launcher{position:fixed;right:26px;bottom:26px;z-index:199;background:var(--sky-500);color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px -8px rgba(10,28,61,.5);font-size:26px;transition:transform .2s;}
+  #du-chat-launcher:hover{transform:scale(1.06);}
+  #du-chat-launcher .ping{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--amber-500);border:2px solid var(--navy-950);}
+  #du-chat-panel{position:fixed;right:26px;bottom:100px;z-index:199;width:360px;max-width:calc(100vw - 40px);height:480px;max-height:70vh;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -12px rgba(10,28,61,.4);display:flex;flex-direction:column;transform:translateY(16px) scale(.97);opacity:0;pointer-events:none;transition:transform .22s ease, opacity .22s ease;}
+  #du-chat-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
+  .chat-head{background:linear-gradient(120deg,var(--navy-950),var(--navy-800));color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px;}
+  .chat-head .av{width:36px;height:36px;border-radius:50%;background:var(--sky-500);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:13px;}
+  .chat-head .info{flex:1;}
+  .chat-head .info .t{font-family:'Sora';font-weight:700;font-size:14px;}
+  .chat-head .info .s{font-size:11.5px;color:#9fdcff;display:flex;align-items:center;gap:5px;}
+  .chat-head .info .s::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;}
+  .chat-close{background:rgba(255,255,255,.12);color:#fff;width:28px;height:28px;border-radius:8px;font-size:15px;}
+  .chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#f2f6fb;}
+  .msg{max-width:84%;font-size:13.5px;line-height:1.5;padding:11px 14px;border-radius:14px;}
+  .msg.bot{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(10,28,61,.06);}
+  .msg.user{background:var(--sky-500);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+  .quick-replies{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;}
+  .quick-replies button{background:#fff;border:1px solid var(--line);color:var(--navy-900);font-size:12px;font-weight:600;padding:8px 12px;border-radius:999px;}
+  .quick-replies button:hover{border-color:var(--sky-500);color:var(--sky-500);}
+  .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff;}
+  .chat-input input{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13.5px;font-family:inherit;outline:none;}
+  .chat-input input:focus{border-color:var(--sky-500);}
+  .chat-input button{background:var(--sky-500);color:#fff;width:42px;border-radius:10px;font-size:16px;}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1080px){
+    .schools-grid{grid-template-columns:repeat(2,1fr);}
+    .alumni-grid{grid-template-columns:repeat(2,1fr);}
+    .news-grid{grid-template-columns:1fr 1fr;}
+    .news-card.feature{grid-column:span 2;}
+    .hero-giant{font-size:58px;}
+    .quick-access .wrap{grid-template-columns:repeat(3,1fr);}
+    .qa-item:nth-child(3){border-right:none;}
+    .stats-strip .wrap{grid-template-columns:repeat(2,1fr);gap:24px;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .g-item.big{grid-column:span 2;}
+  }
+  @media (max-width:900px){
+    .research-top{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .cta-band{flex-direction:column;text-align:center;padding:40px 28px;}
+    .foot-top{grid-template-columns:1fr 1fr;}
+    .rotated-side{display:none;}
+    .hero-full-inner{padding-top:150px;}
+    .timeline-track{gap:30px;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .hero-giant{font-size:38px;}
+    .hero-full{min-height:680px;}
+    .hero-stats-row{flex-wrap:wrap;}
+    .hero-stats-row div{flex:1 1 40%;border-right:none;margin-bottom:14px;}
+    .schools-grid,.alumni-grid,.gallery-grid{grid-template-columns:1fr;}
+    .g-item.big{grid-column:span 1;}
+    .news-grid{grid-template-columns:1fr;}
+    .news-card.feature{grid-column:span 1;}
+    .foot-top{grid-template-columns:1fr;}
+    .quick-access .wrap{grid-template-columns:1fr 1fr;}
+    .qa-item{border-right:none;border-bottom:1px solid var(--line);}
+    .stats-strip .wrap{grid-template-columns:1fr 1fr;}
+    #du-chat-panel{right:12px;left:12px;width:auto;bottom:90px;}
+    #du-chat-launcher{right:18px;bottom:18px;}
+    #scroll-top{right:18px;bottom:92px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NEWS TICKER (colleague benchmark: live announcements ticker) ============ -->
+<div class="ticker-bar" id="ticker-bar">
+  <span class="ticker-label">📢 LATEST</span>
+  <div class="ticker-track">
+    <span>September 2026 intake applications now open across all schools</span>
+    <span>DCAMD launches new AI &amp; Digital Trust research agenda</span>
+    <span>Call for papers — Annual Research &amp; Innovation Conference</span>
+    <span>DRICE opens rolling grant &amp; funder outreach window</span>
+    <span>September 2026 intake applications now open across all schools</span>
+    <span>DCAMD launches new AI &amp; Digital Trust research agenda</span>
+    <span>Call for papers — Annual Research &amp; Innovation Conference</span>
+    <span>DRICE opens rolling grant &amp; funder outreach window</span>
+  </div>
+</div>
+
+<!-- ============ OVERLAY NAV ============ -->
+<header class="site-header" id="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">🎓</div>
+      <div class="brand-text">
+        <span class="name">DAYSTAR UNIVERSITY</span>
+        <span class="tag">Excellence · Transformation · Servant-Leadership</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <div class="nav-item active"><a href="#">Home</a></div>
+      <div class="nav-item">
+        <a href="#">About <span class="chev">▾</span></a>
+        <div class="dropdown">
+          <a href="#timeline">Our History</a>
+          <a href="#">Vision &amp; Mission</a>
+          <a href="#alumni">Eminent Alumni</a>
+          <a href="#">Chaplaincy</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#schools">Academics <span class="chev">▾</span></a>
+        <div class="dropdown">
+          <a href="#schools">Schools</a>
+          <a href="#">Programmes</a>
+          <a href="#">ODEL</a>
+          <a href="#">E-learning</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">Admissions <span class="chev">▾</span></a>
+        <div class="dropdown">
+          <a href="#">Apply Now</a>
+          <a href="#stats">Admission Statistics</a>
+          <a href="#">Scholarships</a>
+          <a href="#">Student Portal</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#ai">AI Portal <span class="chev">▾</span></a>
+        <div class="dropdown">
+          <a href="#ai">DCAMD — AI &amp; Digital Trust</a>
+          <a href="#ai">DRICE</a>
+          <a href="#">OpenScience</a>
+          <a href="#">AI Assistant</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="#news">Media</a></div>
+      <div class="nav-item"><a href="#">Contact</a></div>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="ai-search-toggle" aria-label="AI-powered search">🔍<span class="ai-dot">AI</span></button>
+      <a href="#" class="pill-cta">Apply Here</a>
+      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="ai-search-panel" id="ai-search-panel">
+    <input type="text" placeholder="Ask anything — programmes, fees, research, deadlines…">
+    <div class="hint">✨ AI-powered search — try "PhD in AI" or "fee structure for Business School"</div>
+  </div>
+</header>
+
+<!-- ============ FULL-BLEED HERO ============ -->
+<section class="hero-full">
+  <span class="rotated-side">Servant-Leadership</span>
+  <div class="hero-full-inner">
+    <span class="hero-tagline">Applications open · September 2026 intake</span>
+    <h1 class="hero-giant">Transformative<br><span class="accent">Education</span></h1>
+    <p class="sub">Apply for PhDs, Master's, Bachelor's, Diploma and Certificate programmes — and discover the research shaping Kenya's next generation of scholars through faith, scholarship and servant-leadership.</p>
+    <div class="hero-full-actions">
+      <a href="#" class="btn-primary">Apply Here →</a>
+      <a href="#gallery" class="btn-play"><span class="circle">▶</span> Watch Campus Tour</a>
+    </div>
+    <div class="hero-stats-row">
+      <div><span class="num">8</span><span class="lbl">Schools &amp; Faculties</span></div>
+      <div><span class="num">60+</span><span class="lbl">Academic Programmes</span></div>
+      <div><span class="num">20k+</span><span class="lbl">Alumni Network</span></div>
+      <div><span class="num">30+</span><span class="lbl">Years of Excellence</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK ACCESS (benchmark: Parents / Security / Alumni / Partnerships sections) ============ -->
+<div class="quick-access">
+  <div class="wrap">
+    <a href="#" class="qa-item">
+      <div class="ico">👪</div>
+      <div><div class="t">For Parents</div><div class="s">Guides &amp; support</div></div>
+    </a>
+    <a href="#" class="qa-item">
+      <div class="ico">🛡</div>
+      <div><div class="t">Campus Security</div><div class="s">Safety information</div></div>
+    </a>
+    <a href="#alumni" class="qa-item">
+      <div class="ico">🎓</div>
+      <div><div class="t">Alumni</div><div class="s">Stay connected</div></div>
+    </a>
+    <a href="#partners" class="qa-item">
+      <div class="ico">🤝</div>
+      <div><div class="t">Partnerships</div><div class="s">By department</div></div>
+    </a>
+    <a href="#" class="qa-item">
+      <div class="ico">🗺</div>
+      <div><div class="t">Campus Map</div><div class="s">Nairobi &amp; Athi River</div></div>
+    </a>
+  </div>
+</div>
+
+<!-- ============ TIMELINE (benchmark: founding history) ============ -->
+<section class="section tight timeline" id="timeline">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="sec-eyebrow">Our Journey</span>
+      <h2>Three decades of transformative education</h2>
+    </div>
+    <div class="timeline-track">
+      <div class="tl-item"><div class="dot"></div><div class="yr">1970s</div><p>Founded as a training centre for communication and servant-leadership.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="yr">1994</div><p>Chartered as a fully-fledged university in Kenya.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="yr">2000s</div><p>Expansion of schools — business, science, human &amp; social sciences.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="yr">2015</div><p>Launch of Open, Distance &amp; E-Learning (ODEL) programmes.</p></div>
+      <div class="tl-item"><div class="dot"></div><div class="yr">2026</div><p>DRICE and DCAMD anchor a new era of research and AI-driven innovation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHOOLS ============ -->
+<section class="section" id="schools">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="sec-eyebrow">Academics</span>
+      <h2>Schools &amp; Programmes</h2>
+      <p>From communication to computer science, business to theology — find the school and programme built for where you're headed.</p>
+    </div>
+    <div class="schools-grid">
+      <div class="school-card">
+        <div class="ico">🖥</div>
+        <h3>School of Science, Engineering &amp; Health</h3>
+        <p>Computer science, mathematics, applied sciences and health programmes.</p>
+        <a href="#" class="link">View programmes →</a>
+      </div>
+      <div class="school-card">
+        <div class="ico">📣</div>
+        <h3>School of Communication</h3>
+        <p>Journalism, public relations, film and media studies with hands-on studios.</p>
+        <a href="#" class="link">View programmes →</a>
+      </div>
+      <div class="school-card">
+        <div class="ico">📊</div>
+        <h3>School of Business &amp; Economics</h3>
+        <p>Business administration, economics, finance and entrepreneurship.</p>
+        <a href="#" class="link">View programmes →</a>
+      </div>
+      <div class="school-card">
+        <div class="ico">✝</div>
+        <h3>School of Human &amp; Social Sciences</h3>
+        <p>Theology, psychology, education and servant-leadership formation.</p>
+        <a href="#" class="link">View programmes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMISSION STATS (benchmark: public admission statistics) ============ -->
+<section class="stats-strip" id="stats">
+  <div class="wrap">
+    <div class="stat-block"><div class="n">72%</div><div class="l">Admission rate, 2026 intake</div></div>
+    <div class="stat-block"><div class="n">1,850</div><div class="l">New students enrolled last intake</div></div>
+    <div class="stat-block"><div class="n">KES 120M</div><div class="l">Scholarships &amp; financial aid awarded</div></div>
+    <div class="stat-block"><div class="n">14</div><div class="l">Countries represented on campus</div></div>
+  </div>
+</section>
+
+<!-- ============ AI PORTAL / RESEARCH BAND (benchmark: dedicated AI section, AI integrated into every department) ============ -->
+<section class="research-band" id="ai">
+  <div class="wrap">
+    <div class="research-top">
+      <div>
+        <span class="sec-eyebrow">AI Portal · Research &amp; Innovation</span>
+        <h2>AI, integrated into every faculty and department.</h2>
+        <p>DCAMD — the Centre for AI, Modelling &amp; Digital Trust — leads applied AI research across Daystar, while DRICE anchors research, innovation, commercialisation and entrepreneurship institution-wide.</p>
+        <div class="research-tags">
+          <span>DRICE</span>
+          <span>DCAMD</span>
+          <span>AI-Powered Search</span>
+          <span>Open Science</span>
+          <span>Grants &amp; Commercialisation</span>
+        </div>
+      </div>
+      <div class="research-grid">
+        <div class="research-item">
+          <div class="num">DRICE</div>
+          <h4>Research, Innovation &amp; Entrepreneurship</h4>
+          <p>Institutional research infrastructure, grants and commercialisation pathways.</p>
+        </div>
+        <div class="research-item">
+          <div class="num">DCAMD</div>
+          <h4>AI, Modelling &amp; Digital Trust</h4>
+          <p>Applied AI and NLP research for African languages and data systems.</p>
+        </div>
+        <div class="research-item">
+          <div class="num">Open</div>
+          <h4>Open Science Observatory</h4>
+          <p>Tracking and advancing open research practice across Kenya.</p>
+        </div>
+        <div class="research-item">
+          <div class="num">Assistant</div>
+          <h4>AI Virtual Assistant</h4>
+          <p>Live on this site — bottom right — for admissions, programmes and research queries.</p>
+        </div>
+      </div>
+    </div>
+    <div class="skills-ticker">
+      <span class="lbl">Research &amp; skills focus areas</span>
+      <div class="skills-track">
+        <span>Artificial Intelligence</span><span>Machine Learning</span><span>Python</span><span>NLP for African Languages</span><span>Data Systems</span><span>Digital Trust</span><span>Open Science</span>
+        <span>Artificial Intelligence</span><span>Machine Learning</span><span>Python</span><span>NLP for African Languages</span><span>Data Systems</span><span>Digital Trust</span><span>Open Science</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMINENT ALUMNI (benchmark) ============ -->
+<section class="section" id="alumni">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="sec-eyebrow">Alumni</span>
+      <h2>Eminent alumni, shaping industries</h2>
+      <p>Daystar graduates leading in media, business, technology and public service across Africa and beyond.</p>
+    </div>
+    <div class="alumni-grid">
+      <div class="alum-card"><div class="alum-photo"></div><div class="alum-body"><div class="n">Alumna, Class of 2008</div><div class="r">Media &amp; Broadcasting</div><div class="q">Leading news anchor and producer.</div></div></div>
+      <div class="alum-card"><div class="alum-photo"></div><div class="alum-body"><div class="n">Alumnus, Class of 2012</div><div class="r">Technology &amp; AI</div><div class="q">Founder, AI-driven fintech startup.</div></div></div>
+      <div class="alum-card"><div class="alum-photo"></div><div class="alum-body"><div class="n">Alumna, Class of 2015</div><div class="r">Public Service</div><div class="q">Policy advisor, regional government.</div></div></div>
+      <div class="alum-card"><div class="alum-photo"></div><div class="alum-body"><div class="n">Alumnus, Class of 2018</div><div class="r">Business &amp; Enterprise</div><div class="q">CEO, pan-African logistics firm.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AWARDS & INNOVATIONS STRIP (benchmark) ============ -->
+<div class="awards-strip">
+  <div class="wrap">
+    <div class="award-item"><div class="ico">🏆</div><div><div class="t">Regional Excellence Award</div><div class="s">Higher education, 2025</div></div></div>
+    <div class="award-item"><div class="ico">💡</div><div><div class="t">AI Innovation Grant</div><div class="s">DCAMD, 2026</div></div></div>
+    <div class="award-item"><div class="ico">🌍</div><div><div class="t">Open Science Recognition</div><div class="s">Africa-wide network</div></div></div>
+    <div class="award-item"><div class="ico">🤝</div><div><div class="t">Global Partnership Award</div><div class="s">International collaboration</div></div></div>
+  </div>
+</div>
+
+<!-- ============ CAMPUS GALLERY (benchmark: image gallery, aerial view, virtual tour) ============ -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="sec-eyebrow">Campus Life</span>
+      <h2>See Daystar from every angle</h2>
+      <p>Campus photography, aerial views and a virtual walkthrough of Nairobi &amp; Athi River campuses.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item big"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=900&auto=format&fit=crop" alt="Campus aerial view"><span class="g-tag">🚁 Aerial view — Athi River campus</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600&auto=format&fit=crop" alt="Students on campus"><span class="g-tag">Student life</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop" alt="Library"><span class="g-tag">Library</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?q=80&w=600&auto=format&fit=crop" alt="Lecture hall"><span class="g-tag">Lecture halls</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=600&auto=format&fit=crop" alt="Graduation"><span class="g-tag">▶ Virtual campus tour</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNERSHIPS (benchmark: partnerships by department) ============ -->
+<div class="partners-strip" id="partners">
+  <div class="wrap">
+    <div class="sec-eyebrow" style="margin-bottom:20px;">Partnerships by department</div>
+    <div class="partners-row">
+      <span class="partner-chip">◆ DRICE Funder Network</span>
+      <span class="partner-chip">◆ DCAMD AI Alliance</span>
+      <span class="partner-chip">◆ FOSTER Open Science (Erasmus+)</span>
+      <span class="partner-chip">◆ SIMElab Africa</span>
+      <span class="partner-chip">◆ Regional University Consortium</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NEWS ============ -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="sec-eyebrow">Latest</span>
+      <h2>News, Conferences &amp; Events</h2>
+      <p>What's happening across Daystar's schools, directorates and student community.</p>
+    </div>
+    <div class="news-grid">
+      <div class="news-card feature">
+        <div class="news-thumb"><span class="news-tag">Admissions</span></div>
+        <div class="news-body">
+          <span class="news-date">15 July 2026</span>
+          <h3>September 2026 intake now open across all schools</h3>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"><span class="news-tag">Research</span></div>
+        <div class="news-body">
+          <span class="news-date">02 July 2026</span>
+          <h3>DCAMD launches new AI &amp; digital trust research agenda</h3>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"><span class="news-tag">Conference</span></div>
+        <div class="news-body">
+          <span class="news-date">28 June 2026</span>
+          <h3>Annual research &amp; innovation conference call for papers</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<div class="cta-band">
+  <div>
+    <h2>Ready to begin your journey at Daystar?</h2>
+    <p>Applications for PhD, Master's, Bachelor's, Diploma and Certificate courses are open now.</p>
+  </div>
+  <a href="#" class="btn-primary">Apply Here →</a>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <div class="brand-mark">🎓</div>
+          <span style="font-family:'Sora';font-weight:800;color:#fff;font-size:16px;">DAYSTAR UNIVERSITY</span>
+        </div>
+        <p>Nairobi &amp; Athi River Campuses, Kenya. Excellence · Transformation · Servant-Leadership.</p>
+        <div class="foot-social">
+          <a href="#" title="Facebook">f</a><a href="#" title="LinkedIn">in</a><a href="#" title="Instagram">ig</a><a href="#" title="X">x</a>
+          <a href="#" title="TikTok">tt</a><a href="#" title="Pinterest">pi</a><a href="#" title="Bluesky">bs</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="#">Schools</a></li>
+          <li><a href="#">Programmes</a></li>
+          <li><a href="#">ODEL</a></li>
+          <li><a href="#">E-learning</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Admissions</h4>
+        <ul>
+          <li><a href="#">Apply Now</a></li>
+          <li><a href="#stats">Admission Statistics</a></li>
+          <li><a href="#">Scholarships</a></li>
+          <li><a href="#">Student Portal</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Research &amp; AI</h4>
+        <ul>
+          <li><a href="#ai">AI Portal</a></li>
+          <li><a href="#ai">DRICE</a></li>
+          <li><a href="#ai">DCAMD</a></li>
+          <li><a href="#">OpenScience</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Library</a></li>
+          <li><a href="#">Campus Security</a></li>
+          <li><a href="#">For Parents</a></li>
+          <li><a href="#">Give to DU</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Daystar University. All rights reserved.</span>
+      <div class="az">
+        <a href="#">A–Z Index</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCROLL TO TOP ============ -->
+<button id="scroll-top" aria-label="Scroll to top">↑</button>
+
+<!-- ============ AI ASSISTANT (benchmark: AI-powered virtual assistant) ============ -->
+<button id="du-chat-launcher" aria-label="Open AI assistant">
+  💬<span class="ping"></span>
+</button>
+
+<div id="du-chat-panel">
+  <div class="chat-head">
+    <div class="av">DU</div>
+    <div class="info">
+      <div class="t">Daystar AI Assistant</div>
+      <div class="s">Online now</div>
+    </div>
+    <button class="chat-close" id="du-chat-close">✕</button>
+  </div>
+  <div class="chat-body" id="du-chat-body">
+    <div class="msg bot">👋 Hi! I'm the Daystar AI Assistant. How can I help you today?</div>
+    <div class="quick-replies" id="du-quick-replies">
+      <button data-q="admissions">Admissions</button>
+      <button data-q="programmes">Programmes</button>
+      <button data-q="research">Research (DRICE/DCAMD)</button>
+      <button data-q="contact">Contact a person</button>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="du-chat-input" placeholder="Type your question…">
+    <button id="du-chat-send" aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script>
+  // ---------- Ticker + overlay nav on scroll ----------
+  const ticker = document.getElementById('ticker-bar');
+  const header = document.getElementById('site-header');
+  const scrollTopBtn = document.getElementById('scroll-top');
+  window.addEventListener('scroll', ()=>{
+    const scrolled = window.scrollY > 60;
+    header.classList.toggle('scrolled', scrolled);
+    ticker.classList.toggle('hide', scrolled);
+    header.classList.toggle('ticker-hidden', scrolled);
+    scrollTopBtn.classList.toggle('show', scrolled);
+  });
+  scrollTopBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // ---------- AI-powered search panel (front-end prototype — wire to real search/RAG later) ----------
+  const searchToggle = document.getElementById('ai-search-toggle');
+  const searchPanel = document.getElementById('ai-search-panel');
+  searchToggle.addEventListener('click', ()=>{
+    searchPanel.classList.toggle('open');
+    if (searchPanel.classList.contains('open')) searchPanel.querySelector('input').focus();
+  });
+  document.addEventListener('click', (e)=>{
+    if (!searchPanel.contains(e.target) && !searchToggle.contains(e.target)) searchPanel.classList.remove('open');
+  });
+
+  // ---------- AI Assistant chat widget ----------
+  const launcher = document.getElementById('du-chat-launcher');
+  const panel    = document.getElementById('du-chat-panel');
+  const closeBtn = document.getElementById('du-chat-close');
+  const body     = document.getElementById('du-chat-body');
+  const input    = document.getElementById('du-chat-input');
+  const sendBtn  = document.getElementById('du-chat-send');
+  const quickWrap= document.getElementById('du-quick-replies');
+
+  function togglePanel(){ panel.classList.toggle('open'); }
+  launcher.addEventListener('click', togglePanel);
+  closeBtn.addEventListener('click', togglePanel);
+
+  function addMsg(text, who){
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  const replies = {
+    admissions: "The September 2026 intake is open for PhD, Master's, Bachelor's, Diploma and Certificate courses. Would you like the application link or the fees structure?",
+    programmes: "Daystar offers programmes across Science/Engineering/Health, Communication, Business & Economics, and Human & Social Sciences. Which school interests you?",
+    research: "DRICE leads research, innovation & commercialisation, and DCAMD focuses on AI, modelling and digital trust. Want details on current research agendas or how to partner?",
+    contact: "You can reach Admissions directly at admissions@daystar.ac.ke or +254 709 972 000. Want me to connect you to a live officer?"
+  };
+
+  function answer(userText){
+    const t = userText.toLowerCase();
+    let reply = "Thanks — a member of our admissions team will follow up shortly. In the meantime, you can browse Admissions or Programmes from the menu above.";
+    for (const key in replies){
+      if (t.includes(key.slice(0,5))) { reply = replies[key]; break; }
+    }
+    if (t.includes('fee')) reply = "Fee structures vary by school and programme — visit Admissions → Fees Structure, or share your intended programme and I'll point you to the right page.";
+    if (t.includes('research') || t.includes('drice') || t.includes('dcamd')) reply = replies.research;
+    setTimeout(()=> addMsg(reply, 'bot'), 500);
+  }
+
+  quickWrap.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button[data-q]');
+    if(!btn) return;
+    const key = btn.getAttribute('data-q');
+    addMsg(btn.textContent, 'user');
+    setTimeout(()=> addMsg(replies[key], 'bot'), 450);
+  });
+
+  function submitMsg(){
+    const val = input.value.trim();
+    if(!val) return;
+    addMsg(val, 'user');
+    input.value = '';
+    answer(val);
+  }
+  sendBtn.addEventListener('click', submitMsg);
+  input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') submitMsg(); });
+</script>
+
+</body>
+</html>
